@@ -44,6 +44,12 @@ test('is', async function (t) {
     }, /Expected positive finite index/)
   })
 
+  await t.test('should throw when `index` is invalid (#4)', async function () {
+    assert.throws(function () {
+      is(node, null, Number.NaN, parent)
+    }, /Expected positive finite index/)
+  })
+
   await t.test('should throw when `parent` is invalid (#1)', async function () {
     assert.throws(function () {
       // @ts-expect-error: check that an error is thrown at runtime.
