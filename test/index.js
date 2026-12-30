@@ -33,7 +33,7 @@ test('is', async function (t) {
 
   await t.test('should throw when `index` is invalid (#2)', async function () {
     assert.throws(function () {
-      is(node, null, Number.POSITIVE_INFINITY, parent)
+      is(node, null, Infinity, parent)
     }, /Expected positive finite index/)
   })
 
@@ -118,9 +118,14 @@ test('is', async function (t) {
     assert.ok(is(node, test, 5, parent))
 
     /**
+     * Check if `n` is `5`.
+     *
      * @param {unknown} _
+     *   Node (ignored).
      * @param {number | undefined} n
+     *   Position of node in its parent.
      * @returns {boolean}
+     *   Whether `n` is `5`.
      */
     function test(_, n) {
       return n === 5
@@ -135,10 +140,15 @@ test('is', async function (t) {
     assert.equal(calls, 1)
 
     /**
+     * Check the parameters.
+     *
      * @this {unknown}
      * @param {Node} a
+     *   Node.
      * @param {number | undefined} b
+     *   Position of `a` in `c`.
      * @param {Parent | undefined} c
+     *   Parent of `a`.
      */
     function test(a, b, c) {
       assert.equal(this, context)
@@ -165,11 +175,17 @@ test('is', async function (t) {
     assert.equal(calls, 1)
 
     /**
+     * Check the parameters.
+     *
      * @this {unknown}
      * @param {Node} a
+     *   Node.
      * @param {number | undefined} b
+     *   Position of `a` in `c`.
      * @param {Parent | undefined} c
+     *   Parent of `a`.
      * @returns {boolean}
+     *   Never matches.
      */
     function test(a, b, c) {
       assert.equal(this, context)

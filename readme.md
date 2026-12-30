@@ -338,7 +338,7 @@ abide by its terms.
 
 [size]: https://bundlejs.com/?q=unist-util-is
 
-[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size&query=$.size.compressedSize&url=https://deno.bundlejs.com/?q=unist-util-is
+[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size\&query=$.size.compressedSize\&url=https://deno.bundlejs.com/?q=unist-util-is
 
 [sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
 
