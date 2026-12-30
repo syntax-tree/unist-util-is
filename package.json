@@ -72,11 +72,7 @@
   },
   "sideEffects": false,
   "typeCoverage": {
-    "#": "needed `any`s",
     "atLeast": 100,
-    "ignoreFiles": [
-      "lib/index.d.ts"
-    ],
     "strict": true
   },
   "type": "module",

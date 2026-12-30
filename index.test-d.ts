@@ -91,6 +91,8 @@ expectType<boolean>(is(mdastNode, isHeadingLoose))
 
 if (is(mdastNode, isHeadingLoose)) {
   expectNotType<Heading>(mdastNode)
+} else {
+  expectType<Root | RootContent>(mdastNode)
 }
 
 if (is(mdastNode, isParagraphLoose)) {
@@ -228,6 +230,8 @@ expectType<boolean>(checkHeadingLooseFunction(mdastNode))
 
 if (checkHeadingLooseFunction(mdastNode)) {
   expectNotType<Heading>(mdastNode)
+} else {
+  expectType<Root | RootContent>(mdastNode)
 }
 
 if (checkParagraphLooseFunction(mdastNode)) {

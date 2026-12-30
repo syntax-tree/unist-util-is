@@ -12,7 +12,6 @@ const xoConfig = [
       'jsdoc/check-indentation': 'off',
       'jsdoc/check-line-alignment': 'off',
       'jsdoc/informative-docs': 'off',
-      'jsdoc/reject-any-type': 'off',
       'jsdoc/require-asterisk-prefix': 'off',
       'no-shadow': 'off',
       'prefer-arrow-callback': 'off',
