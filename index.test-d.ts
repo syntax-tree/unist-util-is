@@ -116,12 +116,18 @@ if (is(mdastNode, ['heading', isHeading, isHeadingLoose, {type: 'heading'}])) {
 if (is(mdastNode, ['heading'])) {
   expectNotType<Heading>(mdastNode)
   expectNotType<Paragraph>(mdastNode)
+} else {
+  expectType<Root | RootContent>(mdastNode)
 }
 
 // Can narrow down with `as const` on arrays of strings.
 if (is(mdastNode, ['heading'] as const)) {
   expectType<Heading>(mdastNode)
   expectNotType<Paragraph>(mdastNode)
+}
+
+if (is(mdastNode, ['heading', 'paragraph'] as const)) {
+  expectType<Heading | Paragraph>(mdastNode)
 }
 
 // # `check`
@@ -139,7 +145,7 @@ if (checkNone(unknownValue)) {
 
 /* Nullish test. */
 const checkNull = convert(null)
-const checkUndefined = convert(null)
+const checkUndefined = convert(undefined)
 expectType<boolean>(checkNull(mdastNode))
 expectType<boolean>(checkUndefined(mdastNode))
 
