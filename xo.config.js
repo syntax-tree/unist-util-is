@@ -19,7 +19,6 @@ const xoConfig = [
       'unicorn/consistent-boolean-name': 'off',
       'unicorn/no-array-sort': 'off',
       'unicorn/no-declarations-before-early-exit': 'off',
-      'unicorn/prefer-simple-condition-first': 'off',
       'unicorn/require-array-sort-compare': 'off',
       'unicorn/single-line-block-comment-style': 'off'
     },
