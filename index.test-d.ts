@@ -248,6 +248,29 @@ if (isHeadingArray(mdastNode)) {
   expectNotType<Heading>(mdastNode)
 }
 
+// Can’t narrow down.
+const isHeadingStringArray = convert(['heading'])
+
+if (isHeadingStringArray(mdastNode)) {
+  expectNotType<Heading>(mdastNode)
+  expectNotType<Paragraph>(mdastNode)
+} else {
+  expectType<Root | RootContent>(mdastNode)
+}
+
+// Can narrow down with `as const` on arrays of strings.
+const isHeadingArrayConst = convert(['heading'] as const)
+
+if (isHeadingArrayConst(mdastNode)) {
+  expectType<Heading>(mdastNode)
+}
+
+const isHeadingOrParagraph = convert(['heading', 'paragraph'] as const)
+
+if (isHeadingOrParagraph(mdastNode)) {
+  expectType<Heading | Paragraph>(mdastNode)
+}
+
 function isHeading(node: Node): node is Heading {
   return node ? node.type === 'heading' : false
 }
